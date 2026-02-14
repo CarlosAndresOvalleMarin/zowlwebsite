@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOWL HV Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ====== SPLASH / HERO SCREEN ====== -->
+<div id="screen-splash" class="screen active">
+  <div class="splash-bg">
+    <div class="splash-orb orb1"></div>
+    <div class="splash-orb orb2"></div>
+    <div class="splash-orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="splash-content">
+    <div class="brand-tag">by ZOWL Web Design</div>
+    <h1 class="splash-title">
+      <span class="title-line1">ZOWL</span>
+      <span class="title-line2">HV <em>Generator</em></span>
+    </h1>
+    <p class="splash-sub">Tu hoja de vida perfecta, adaptada a la oferta que quieres ganar.</p>
+    <div class="splash-stats">
+      <div class="stat"><span>+92%</span>mas entrevistas</div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span>ATS</span>optimizado</div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span>100%</span>profesional</div>
+    </div>
+    <button class="btn-primary btn-xl" onclick="startApp()">
+      Crear mi HV ahora
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <button class="btn-ghost" onclick="loadSavedData()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 4v4h8V4"/><path d="M8 14h4M8 18h6"/></svg>
+      Continuar datos guardados
+    </button>
+  </div>
+</div>
+
+<!-- ====== STEP: VACANCY ====== -->
+<div id="screen-vacancy" class="screen">
+  <div class="app-layout">
+    <aside class="sidebar-progress">
+      <div class="logo-sm">ZOWL<span>HV</span></div>
+      <div class="progress-steps" id="progress-nav"></div>
+    </aside>
+    <main class="step-main">
+      <div class="step-header">
+        <div class="step-chip">Paso 1 de 8</div>
+        <h2>¿A qué empleo quieres aplicar?</h2>
+        <p>Pega la descripción completa de la vacante. Así crearemos una hoja de vida que encaje perfecto con lo que busca la empresa.</p>
+      </div>
+      <div class="card-field">
+        <label>Título del cargo</label>
+        <input type="text" id="job-title" placeholder="Ej: Desarrollador Frontend, Administrador de Empresas..." class="field-input" oninput="liveUpdate()">
+      </div>
+      <div class="card-field">
+        <label>Empresa (opcional)</label>
+        <input type="text" id="job-company" placeholder="Nombre de la empresa" class="field-input" oninput="liveUpdate()">
+      </div>
+      <div class="card-field">
+        <label>Pega aquí la oferta laboral completa</label>
+        <textarea id="job-description" placeholder="Copia y pega el texto completo de la vacante: requisitos, funciones, perfil buscado..." class="field-textarea" rows="9" oninput="liveUpdate()"></textarea>
+        <div class="field-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          Mientras más detallada sea la oferta, mejor será tu hoja de vida
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-primary" onclick="analyzeVacancy()">
+          Analizar oferta y continuar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+    <div class="live-preview-panel">
+      <div class="live-preview-label">Vista previa en tiempo real</div>
+      <div class="live-preview-scaler">
+        <div id="live-cv-vacancy" class="live-cv-mini"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STEP: ANALYZING ====== -->
+<div id="screen-analyzing" class="screen">
+  <div class="analyzing-wrapper">
+    <div class="analyzing-animation">
+      <div class="scan-ring r1"></div>
+      <div class="scan-ring r2"></div>
+      <div class="scan-ring r3"></div>
+      <div class="scan-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+      </div>
+    </div>
+    <h2 id="analyzing-title">Analizando la oferta laboral...</h2>
+    <p id="analyzing-sub">Identificando palabras clave, requisitos y perfil ideal</p>
+    <div class="analyzing-steps">
+      <div class="a-step active" id="as1">Leyendo requisitos del cargo</div>
+      <div class="a-step" id="as2">Identificando habilidades clave</div>
+      <div class="a-step" id="as3">Preparando preguntas personalizadas</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STEP: PERSONAL INFO ====== -->
+<div id="screen-personal" class="screen">
+  <div class="app-layout">
+    <aside class="sidebar-progress">
+      <div class="logo-sm">ZOWL<span>HV</span></div>
+      <div class="progress-steps" id="progress-nav2"></div>
+    </aside>
+    <main class="step-main">
+      <div class="step-header">
+        <div class="step-chip">Paso 2 de 8</div>
+        <div class="vacancy-badge" id="vacancy-badge-personal"></div>
+        <h2>Datos personales</h2>
+        <p>Esta información aparecerá en el encabezado de tu hoja de vida. Asegúrate de que sea correcta y actualizada.</p>
+      </div>
+      <div class="fields-grid">
+        <div class="card-field">
+          <label>Nombres completos <span class="required">*</span></label>
+          <input type="text" id="p-fullname" placeholder="Ej: Laura Sofía González Martínez" class="field-input" oninput="liveUpdate()">
+        </div>
+        <div class="card-field">
+          <label>Fecha de nacimiento <span class="required">*</span></label>
+          <input type="date" id="p-birthdate" class="field-input" onchange="liveUpdate()">
+          <div class="field-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> En Colombia incluir la edad es común y aceptado</div>
+        </div>
+        <div class="card-field">
+          <label>Ciudad de residencia <span class="required">*</span></label>
+          <input type="text" id="p-city" placeholder="Ej: Bogotá D.C., Medellín, Cali..." class="field-input" oninput="liveUpdate()">
+        </div>
+        <div class="card-field">
+          <label>Teléfono / WhatsApp <span class="required">*</span></label>
+          <input type="tel" id="p-phone" placeholder="Ej: +57 300 123 4567" class="field-input" oninput="liveUpdate()">
+        </div>
+        <div class="card-field">
+          <label>Correo electrónico <span class="required">*</span></label>
+          <input type="email" id="p-email" placeholder="tucorreo@email.com" class="field-input" oninput="liveUpdate()">
+          <div class="field-hint hint-warn" id="email-warn" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Usa un correo profesional. Evita apodos o números que no sean años.
+          </div>
+        </div>
+        <div class="card-field">
+          <label>Dirección (opcional)
+            <button class="help-btn" onclick="showHelp('address')">? Ayuda</button>
+          </label>
+          <input type="text" id="p-address" placeholder="Barrio, Ciudad" class="field-input" oninput="liveUpdate()">
+          <div class="field-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> No es obligatorio poner dirección exacta</div>
+        </div>
+        <div class="card-field">
+          <label>LinkedIn (opcional)
+            <button class="help-btn" onclick="showHelp('linkedin')">? Ayuda</button>
+          </label>
+          <input type="url" id="p-linkedin" placeholder="linkedin.com/in/tu-perfil" class="field-input" oninput="liveUpdate()">
+        </div>
+        <div class="card-field">
+          <label>Portafolio / Sitio web (opcional)</label>
+          <input type="url" id="p-portfolio" placeholder="www.tuportafolio.com" class="field-input" oninput="liveUpdate()">
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep('vacancy')">Atras</button>
+        <button class="btn-primary" onclick="savePersonalAndContinue()">
+          Continuar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+    <div class="live-preview-panel">
+      <div class="live-preview-label">Vista previa en tiempo real</div>
+      <div class="live-preview-scaler">
+        <div id="live-cv-personal" class="live-cv-mini"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STEP: PROFILE ====== -->
+<div id="screen-profile" class="screen">
+  <div class="app-layout">
+    <aside class="sidebar-progress">
+      <div class="logo-sm">ZOWL<span>HV</span></div>
+      <div class="progress-steps" id="progress-nav3"></div>
+    </aside>
+    <main class="step-main">
+      <div class="step-header">
+        <div class="step-chip">Paso 3 de 8</div>
+        <div class="vacancy-badge" id="vacancy-badge-profile"></div>
+        <h2>Perfil profesional</h2>
+        <p>Cuéntanos sobre ti. Con esta info + la oferta laboral, generaremos un perfil que capture la atención del reclutador en los primeros 6 segundos.</p>
+      </div>
+
+      <div class="card-field">
+        <label>¿Cuántos años de experiencia tienes en el área?
+          <button class="help-btn" onclick="showHelp('exp-years')">? Ayuda</button>
+        </label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="exp" value="Sin experiencia formal"> Sin experiencia formal</label>
+          <label class="radio-opt"><input type="radio" name="exp" value="Menos de 1 año"> Menos de 1 año</label>
+          <label class="radio-opt"><input type="radio" name="exp" value="1 a 3 años"> 1 a 3 años</label>
+          <label class="radio-opt"><input type="radio" name="exp" value="3 a 5 años"> 3 a 5 años</label>
+          <label class="radio-opt"><input type="radio" name="exp" value="Más de 5 años"> Más de 5 años</label>
+        </div>
+      </div>
+
+      <div class="card-field">
+        <label>¿Cuál es tu mayor fortaleza o valor diferencial?
+          <button class="help-btn" onclick="showHelp('strength')">? Ayuda</button>
+        </label>
+        <input type="text" id="p-strength" placeholder="Ej: Capacidad de análisis, liderazgo de equipos, resolución de problemas..." class="field-input">
+      </div>
+
+      <div class="card-field">
+        <label>¿Qué logros o resultados destacados tienes?
+          <button class="help-btn" onclick="showHelp('achievements')">? Ayuda</button>
+        </label>
+        <textarea id="p-achievements" placeholder="Ej: Aumenté las ventas un 30%, Lideré un equipo de 5 personas, Reduje tiempos de proceso en un 20%..." class="field-textarea" rows="4"></textarea>
+        <div class="field-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Si tienes números o porcentajes, inclúyelos. Los reclutadores los aman.</div>
+      </div>
+
+      <div class="card-field">
+        <label>¿Cuál es tu motivación para este cargo?</label>
+        <textarea id="p-motivation" placeholder="Ej: Me apasiona el área de marketing digital y quiero seguir creciendo en entornos innovadores..." class="field-textarea" rows="3"></textarea>
+      </div>
+
+      <div class="card-field">
+        <label>Información adicional relevante para el cargo (opcional)</label>
+        <textarea id="p-extra" placeholder="Anything else que consideres importante para este empleo específico..." class="field-textarea" rows="3"></textarea>
+      </div>
+
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep('personal')">Atras</button>
+        <button class="btn-primary" onclick="generateProfile()">
+          Generar mi perfil profesional
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </button>
+      </div>
+    </main>
+    <div class="live-preview-panel">
+      <div class="live-preview-label">Vista previa en tiempo real</div>
+      <div class="live-preview-scaler">
+        <div id="live-cv-profile" class="live-cv-mini"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STEP: PROFILE RESULT ====== -->
+<div id="screen-profile-result" class="screen">
+  <div class="app-layout">
+    <aside class="sidebar-progress">
+      <div class="logo-sm">ZOWL<span>HV</span></div>
+      <div class="progress-steps" id="progress-nav4"></div>
+    </aside>
+    <main class="step-main">
+      <div class="step-header">
+        <div class="step-chip">Paso 3 de 8</div>
+        <h2>Selecciona tu perfil profesional</h2>
+        <p>Generamos dos versiones de tu perfil. Elige la que mejor te represente o combina lo que más te guste.</p>
+      </div>
+
+      <div class="profiles-grid">
+        <div class="profile-card" id="profile-opt-A" onclick="selectProfile('A')">
+          <div class="profile-card-header">
+            <div class="profile-label">Opción A — Directo y de impacto</div>
+            <div class="profile-check" id="check-A"></div>
+          </div>
+          <p id="profile-text-A" class="profile-text"></p>
+        </div>
+        <div class="profile-card" id="profile-opt-B" onclick="selectProfile('B')">
+          <div class="profile-card-header">
+            <div class="profile-label">Opción B — Humano y narrativo</div>
+            <div class="profile-check" id="check-B"></div>
+          </div>
+          <p id="profile-text-B" class="profile-text"></p>
+        </div>
+      </div>
+
+      <div class="card-field" style="margin-top:24px">
+        <label>¿Quieres ajustar algo del perfil seleccionado? (opcional)</label>
+        <textarea id="profile-custom" placeholder="Puedes editar o añadir algo directamente aquí..." class="field-textarea" rows="4" oninput="state.finalProfile=this.value||state[state.selectedProfile==='A'?'profileA':'profileB'];liveUpdate()"></textarea>
+      </div>
+
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep('profile')">Volver a ajustar</button>
+        <button class="btn-primary" onclick="saveProfileAndContinue()">
+          Continuar a Experiencia
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+    <div class="live-preview-panel">
+      <div class="live-preview-label">Vista previa en tiempo real</div>
+      <div class="live-preview-scaler">
+        <div id="live-cv-profile-result" class="live-cv-mini"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STEP: EXPERIENCE ====== -->
+<div id="screen-experience" class="screen">
+  <div class="app-layout">
+    <aside class="sidebar-progress">
+      <div class="logo-sm">ZOWL<span>HV</span></div>
+      <div class="progress-steps" id="progress-nav5"></div>
+    </aside>
+    <main class="step-main">
+      <div class="step-header">
+        <div class="step-chip">Paso 4 de 8</div>
+        <div class="vacancy-badge" id="vacancy-badge-exp"></div>
+        <h2>Experiencia laboral</h2>
+        <div class="advice-box" id="exp-advice-box">
+          <div class="advice-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          </div>
+          <div id="exp-advice-text"></div>
+        </div>
+      </div>
+
+      <div id="exp-list"></div>
+
+      <button class="btn-add" onclick="addExperience()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        Agregar experiencia laboral
+      </button>
+
+      <div class="step-actions" style="margin-top:32px">
+        <button class="btn-secondary" onclick="goToStep('profile-result')">Atras</button>
+        <button class="btn-primary" onclick="saveExperienceAndContinue()">
+          Continuar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+    <div class="live-preview-panel">
+      <div class="live-preview-label">Vista previa en tiempo real</div>
+      <div class="live-preview-scaler">
+        <div id="live-cv-experience" class="live-cv-mini"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STEP: EDUCATION ====== -->
+<div id="screen-education" class="screen">
+  <div class="app-layout">
+    <aside class="sidebar-progress">
+      <div class="logo-sm">ZOWL<span>HV</span></div>
+      <div class="progress-steps" id="progress-nav6"></div>
+    </aside>
+    <main class="step-main">
+      <div class="step-header">
+        <div class="step-chip">Paso 5 de 8</div>
+        <div class="vacancy-badge" id="vacancy-badge-edu"></div>
+        <h2>Formacion academica</h2>
+        <p>Incluye tu nivel de educación más alto primero. Los reclutadores revisan esto para validar que cumples los requisitos del cargo.</p>
+        <div class="advice-box" id="edu-advice-box">
+          <div class="advice-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          </div>
+          <div id="edu-advice-text"></div>
+        </div>
+      </div>
+
+      <div id="edu-list"></div>
+
+      <button class="btn-add" onclick="addEducation()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        Agregar formacion
+      </button>
+
+      <div class="step-actions" style="margin-top:32px">
+        <button class="btn-secondary" onclick="goToStep('experience')">Atras</button>
+        <button class="btn-primary" onclick="saveEducationAndContinue()">
+          Continuar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+    <div class="live-preview-panel">
+      <div class="live-preview-label">Vista previa en tiempo real</div>
+      <div class="live-preview-scaler">
+        <div id="live-cv-education" class="live-cv-mini"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STEP: SKILLS ====== -->
+<div id="screen-skills" class="screen">
+  <div class="app-layout">
+    <aside class="sidebar-progress">
+      <div class="logo-sm">ZOWL<span>HV</span></div>
+      <div class="progress-steps" id="progress-nav7"></div>
+    </aside>
+    <main class="step-main">
+      <div class="step-header">
+        <div class="step-chip">Paso 6 de 8</div>
+        <div class="vacancy-badge" id="vacancy-badge-skills"></div>
+        <h2>Habilidades</h2>
+        <p>Basándonos en la oferta, te recomendamos las habilidades que más valoran para este cargo. Añade las que tengas.</p>
+      </div>
+
+      <div class="skills-advice" id="skills-advice"></div>
+
+      <div class="card-field">
+        <label>Habilidades recomendadas para este cargo</label>
+        <div class="suggested-skills" id="suggested-skills"></div>
+        <div class="field-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Haz clic para agregar las que tienes</div>
+      </div>
+
+      <div class="card-field">
+        <label>Tus habilidades seleccionadas</label>
+        <div class="selected-skills" id="selected-skills"></div>
+      </div>
+
+      <div class="card-field">
+        <label>Agregar habilidad personalizada</label>
+        <div class="add-skill-row">
+          <input type="text" id="custom-skill-input" placeholder="Escribe una habilidad y presiona Enter..." class="field-input">
+          <button class="btn-add-sm" onclick="addCustomSkill()">Agregar</button>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="section-divider"><span>Idiomas</span></div>
+
+      <div id="lang-list"></div>
+      <button class="btn-add" onclick="addLanguage()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        Agregar idioma
+      </button>
+
+      <div class="step-actions" style="margin-top:32px">
+        <button class="btn-secondary" onclick="goToStep('education')">Atras</button>
+        <button class="btn-primary" onclick="saveSkillsAndContinue()">
+          Continuar al Diseño
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+    <div class="live-preview-panel">
+      <div class="live-preview-label">Vista previa en tiempo real</div>
+      <div class="live-preview-scaler">
+        <div id="live-cv-skills" class="live-cv-mini"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STEP: DESIGN ====== -->
+<div id="screen-design" class="screen">
+  <div class="design-layout">
+    <div class="design-editor">
+      <div class="step-header">
+        <div class="step-chip">Paso 7 de 8</div>
+        <h2>Personaliza tu HV</h2>
+        <p>Elige el diseño que mejor va con el cargo al que aplicas.</p>
+      </div>
+
+      <div class="design-section">
+        <label class="design-label">Plantilla</label>
+        <div class="template-grid" style="grid-template-columns: repeat(3, 1fr); gap: 10px;">
+          <div class="template-opt active" data-tpl="classic" onclick="selectTemplate('classic')">
+            <div class="tpl-preview tpl-classic">
+              <div class="tpl-bar"></div>
+              <div class="tpl-lines"><div></div><div></div><div></div></div>
+            </div>
+            <span>Clasica</span>
+          </div>
+          <div class="template-opt" data-tpl="modern" onclick="selectTemplate('modern')">
+            <div class="tpl-preview tpl-modern">
+              <div class="tpl-sidebar-sm"></div>
+              <div class="tpl-lines"><div></div><div></div><div></div></div>
+            </div>
+            <span>Moderna</span>
+          </div>
+          <div class="template-opt" data-tpl="executive" onclick="selectTemplate('executive')">
+            <div class="tpl-preview tpl-executive">
+              <div class="tpl-top-bar"></div>
+              <div class="tpl-two-col"><div></div><div></div></div>
+            </div>
+            <span>Ejecutiva</span>
+          </div>
+          <div class="template-opt" data-tpl="minimal" onclick="selectTemplate('minimal')">
+            <div class="tpl-preview" style="background:#fff;border:1px solid #eee;">
+              <div style="height:22px;border-bottom:1px solid #eee;display:flex;align-items:center;padding:0 6px;gap:3px">
+                <div style="width:50%;height:5px;background:#e0e0e0;border-radius:2px"></div>
+              </div>
+              <div style="padding:5px 6px;display:flex;flex-direction:column;gap:3px">
+                <div style="height:4px;background:#f0f0f0;border-radius:2px"></div>
+                <div style="height:4px;background:#f0f0f0;border-radius:2px;width:80%"></div>
+                <div style="height:4px;background:#f0f0f0;border-radius:2px;width:90%"></div>
+              </div>
+            </div>
+            <span>Minimalista</span>
+          </div>
+          <div class="template-opt" data-tpl="timeline" onclick="selectTemplate('timeline')">
+            <div class="tpl-preview" style="background:#fff;">
+              <div style="height:20px;background:#111;"></div>
+              <div style="display:grid;grid-template-columns:30px 1fr;height:calc(100% - 20px)">
+                <div style="background:#f5f5f5;border-right:1px solid #eee"></div>
+                <div style="padding:4px 5px;display:flex;flex-direction:column;gap:3px">
+                  <div style="height:4px;background:#eee;border-radius:2px"></div>
+                  <div style="height:4px;background:#eee;border-radius:2px;width:80%"></div>
+                </div>
+              </div>
+            </div>
+            <span>Timeline</span>
+          </div>
+          <div class="template-opt" data-tpl="impact" onclick="selectTemplate('impact')">
+            <div class="tpl-preview" style="background:#fff;">
+              <div style="height:22px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 5px;" id="tpl-impact-bar">
+                <div style="height:5px;background:rgba(255,255,255,0.5);border-radius:2px;width:70%"></div>
+              </div>
+              <div style="padding:5px 6px;display:flex;flex-direction:column;gap:3px">
+                <div style="height:3px;background:#f0f0f0;border-radius:2px"></div>
+                <div style="height:3px;background:#f0f0f0;border-radius:2px;width:85%"></div>
+                <div style="height:3px;background:#f0f0f0;border-radius:2px;width:75%"></div>
+              </div>
+            </div>
+            <span>Impact</span>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text3);line-height:1.5">
+          Todas las plantillas siguen los estándares ATS (sistemas de selección automatizados) usados por empresas en Colombia y Latam.
+        </div>
+      </div>
+
+      <div class="design-section">
+        <label class="design-label">Color principal</label>
+        <div class="color-grid" id="color-picker"></div>
+      </div>
+
+      <div class="design-section">
+        <label class="design-label">Tipografia</label>
+        <div class="font-grid">
+          <div class="font-opt active" data-font="Syne" onclick="selectFont('Syne')">
+            <span style="font-family:'Syne'">Aa Bb</span>
+            <small>Syne — Moderna</small>
+          </div>
+          <div class="font-opt" data-font="Georgia" onclick="selectFont('Georgia')">
+            <span style="font-family:Georgia">Aa Bb</span>
+            <small>Georgia — Clásica</small>
+          </div>
+          <div class="font-opt" data-font="DM Sans" onclick="selectFont('DM Sans')">
+            <span style="font-family:'DM Sans'">Aa Bb</span>
+            <small>DM Sans — Limpia</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep('skills')">Atras</button>
+        <button class="btn-primary btn-export" onclick="goToPreview()">
+          Vista previa y exportar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="design-preview-panel">
+      <div class="preview-label">Vista previa en tiempo real</div>
+      <div class="preview-scaler">
+        <div id="cv-preview-design" class="cv-preview-wrapper"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STEP: FINAL EXPORT ====== -->
+<div id="screen-export" class="screen">
+  <div class="export-layout">
+    <div class="export-actions-panel">
+      <div class="logo-sm">ZOWL<span>HV</span></div>
+      <h2>Tu hoja de vida esta lista</h2>
+      <p>Revisa la vista previa y cuando estés de acuerdo, descárgala en PDF.</p>
+
+      <div class="export-tips" id="final-tips"></div>
+
+      <div id="compatibility-panel" class="compatibility-panel"></div>
+
+      <div class="export-btns">
+        <button class="btn-primary btn-xl" onclick="exportPDF()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar en PDF
+        </button>
+        <button class="btn-secondary" onclick="goToStep('design')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Volver a editar diseño
+        </button>
+        <button class="btn-ghost" onclick="startNewWithSaved()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+          Aplicar a otra oferta (datos guardados)
+        </button>
+      </div>
+
+      <div class="save-notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v14z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Tu informacion ha sido guardada en este navegador
+      </div>
+    </div>
+
+    <div class="export-preview-panel">
+      <div id="cv-final"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MODALS ====== -->
+<div id="modal-help" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeHelpModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 id="modal-title"></h3>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<div id="modal-error" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box modal-error-box">
+    <div class="error-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <h3 id="error-title">Error</h3>
+    <p id="error-message"></p>
+    <button class="btn-primary" onclick="closeErrorModal()">Entendido</button>
+  </div>
+</div>
+
+<!-- Loading overlay -->
+<div id="loading-overlay" class="loading-overlay" style="display:none">
+  <div class="loading-spinner">
+    <div class="sp-ring"></div>
+    <div class="sp-ring sp-r2"></div>
+    <div class="sp-text">Generando...</div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

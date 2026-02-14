@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOWL — Strategic Tech Creative Agency</title>
+    <meta name="description" content="Agencia creativa tech estratégica en Colombia. Diseño digital, desarrollo web, IA generativa y estrategia de marca de clase mundial.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --electric-blue: #0066FF;
+            --cyan: #00D4FF;
+            --dark-bg: #0A0E14;
+            --card-bg: #11151C;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.65);
+            --transition-premium: cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 16px;
+            height: 16px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .cursor.hover {
+            transform: scale(3);
+            opacity: 0.5;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 14, 20, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            padding: 25px 60px;
+            background: rgba(10, 14, 20, 0.95);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switch {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch:hover {
+            background: var(--electric-blue);
+            border-color: var(--electric-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .mobile-menu-toggle span {
+            width: 28px;
+            height: 2px;
+            background: white;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(10, 14, 20, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 120px 32px 32px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            transform: translateX(-100%);
+            opacity: 0;
+            transition: all 0.4s var(--transition-premium);
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .mobile-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            font-size: 32px;
+            font-weight: 700;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--electric-blue);
+            padding-left: 16px;
+        }
+
+        .mobile-menu .lang-switch {
+            width: 100%;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 99px, rgba(255,255,255,0.1) 99px, rgba(255,255,255,0.1) 100px),
+                repeating-linear-gradient(90deg, transparent, transparent 99px, rgba(255,255,255,0.1) 99px, rgba(255,255,255,0.1) 100px);
+        }
+
+        .hero-orb {
+            position: absolute;
+            width: 900px;
+            height: 900px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(0, 102, 255, 0.5) 0%, 
+                rgba(0, 212, 255, 0.3) 40%,
+                transparent 70%);
+            filter: blur(100px);
+            animation: orbFloat 10s ease-in-out infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-45%, -55%) scale(1.15); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1800px;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(56px, 10vw, 180px);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+        }
+
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title .line span {
+            display: block;
+            animation: slideUp 1.2s var(--transition-premium) forwards;
+            transform: translateY(100%);
+        }
+
+        .hero-title .line:nth-child(1) span { animation-delay: 0.1s; }
+        .hero-title .line:nth-child(2) span { animation-delay: 0.2s; }
+        .hero-title .line:nth-child(3) span { animation-delay: 0.3s; }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); }
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(135deg, var(--electric-blue), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: italic;
+        }
+
+        .hero-bottom {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 0.8fr;
+            gap: 60px;
+            margin-top: 80px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 0.8s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .hero-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hero-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--electric-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .hero-text {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 22px 0;
+            font-size: 17px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            border-bottom: 2px solid var(--electric-blue);
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+
+        .hero-cta:hover {
+            gap: 24px;
+            color: var(--electric-blue);
+        }
+
+        .hero-cta::after {
+            content: '→';
+            font-size: 24px;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 60px;
+            left: 60px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.2s;
+        }
+
+        .scroll-line {
+            width: 60px;
+            height: 1px;
+            background: white;
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Authority Section */
+        .authority {
+            padding: 280px 60px;
+            position: relative;
+        }
+
+        .authority-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .authority-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(48px, 8vw, 120px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 80px;
+        }
+
+        .authority-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 100px;
+            align-items: start;
+        }
+
+        .authority-text {
+            font-size: clamp(18px, 2vw, 26px);
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .authority-number {
+            font-size: clamp(80px, 12vw, 140px);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--electric-blue), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        /* Capabilities */
+        .capabilities {
+            padding: 200px 60px;
+        }
+
+        .section-intro {
+            margin-bottom: 120px;
+        }
+
+        .section-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--electric-blue);
+            letter-spacing: 0.15em;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(40px, 6vw, 80px);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .capability-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            padding: 64px 52px;
+            transition: all 0.5s var(--transition-premium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capability-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .capability-card:hover::before {
+            left: 100%;
+        }
+
+        .capability-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--electric-blue);
+            background: rgba(0, 102, 255, 0.05);
+        }
+
+        .capability-num {
+            font-size: clamp(60px, 8vw, 90px);
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            line-height: 1;
+            margin-bottom: 24px;
+        }
+
+        .capability-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(24px, 3vw, 34px);
+            font-weight: 800;
+            margin-bottom: 28px;
+            letter-spacing: -0.02em;
+        }
+
+        .capability-desc {
+            font-size: clamp(16px, 1.5vw, 18px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* 3D ROTATING RING - PROJECTS */
+        .work {
+            padding: 200px 60px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            max-width: 1800px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        /* 3D Ring */
+        .ring-container {
+            perspective: 1500px;
+            width: 100%;
+            height: 700px;
+            position: relative;
+            order: 2;
+        }
+
+        .ring {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            left: 50%;
+            top: 50%;
+            transform-style: preserve-3d;
+            animation: ring-rotate 30s linear infinite;
+        }
+
+        @keyframes ring-rotate {
+            from { transform: translate(-50%, -50%) rotateY(0deg) rotateX(15deg); }
+            to { transform: translate(-50%, -50%) rotateY(360deg) rotateX(15deg); }
+        }
+
+        .ring-item {
+            position: absolute;
+            width: 280px;
+            height: 180px;
+            border: 2px solid rgba(0, 102, 255, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--card-bg);
+            backface-visibility: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 30px rgba(0, 102, 255, 0.1);
+        }
+
+        .ring-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .ring-item:hover {
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 40px rgba(0, 102, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .ring-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Position items in circle */
+        .ring-item:nth-child(1) { transform: rotateY(0deg) translateZ(400px); }
+        .ring-item:nth-child(2) { transform: rotateY(45deg) translateZ(400px); }
+        .ring-item:nth-child(3) { transform: rotateY(90deg) translateZ(400px); }
+        .ring-item:nth-child(4) { transform: rotateY(135deg) translateZ(400px); }
+        .ring-item:nth-child(5) { transform: rotateY(180deg) translateZ(400px); }
+        .ring-item:nth-child(6) { transform: rotateY(225deg) translateZ(400px); }
+        .ring-item:nth-child(7) { transform: rotateY(270deg) translateZ(400px); }
+        .ring-item:nth-child(8) { transform: rotateY(315deg) translateZ(400px); }
+
+        /* Work Text Content */
+        .work-content {
+            position: relative;
+            z-index: 10;
+            order: 1;
+        }
+
+        .work-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(40px, 6vw, 80px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 40px;
+        }
+
+        .work-content p {
+            font-size: clamp(17px, 1.8vw, 20px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .work-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 48px;
+            background: var(--electric-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.4s ease;
+            font-size: clamp(15px, 1.5vw, 17px);
+        }
+
+        .work-cta:hover {
+            background: var(--cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.4);
+        }
+
+        .work-cta::after {
+            content: '→';
+            font-size: 20px;
+        }
+
+        /* TRUSTED BY - BRUTAL DESIGN */
+        .clients {
+            padding: 200px 60px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 102, 255, 0.05) 50%, transparent 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clients::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(0, 102, 255, 0.05) 3px, rgba(0, 102, 255, 0.05) 4px);
+            opacity: 0.3;
+        }
+
+        .clients-header {
+            text-align: center;
+            margin-bottom: 100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .clients-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(48px, 8vw, 120px);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, white, var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .clients-subtitle {
+            font-size: clamp(16px, 1.8vw, 20px);
+            color: var(--text-secondary);
+        }
+
+        /* Stacked Marquee Effect */
+        .clients-marquee-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .clients-track {
+            display: flex;
+            gap: 80px;
+            white-space: nowrap;
+        }
+
+        .clients-track.left {
+            animation: marqueeLeft 40s linear infinite;
+        }
+
+        .clients-track.right {
+            animation: marqueeRight 45s linear infinite;
+        }
+
+        @keyframes marqueeLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes marqueeRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .client {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.15);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .client::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--electric-blue), var(--cyan));
+            transition: width 0.4s ease;
+        }
+
+        .client:hover {
+            color: var(--electric-blue);
+            transform: scale(1.1);
+        }
+
+        .client:hover::before {
+            width: 100%;
+        }
+
+        /* Process */
+        .process {
+            padding: 200px 60px;
+        }
+
+        .process-list {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 80px;
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s var(--transition-premium);
+        }
+
+        .process-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .process-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(80px, 12vw, 140px);
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.05);
+            line-height: 1;
+            position: sticky;
+            top: 200px;
+        }
+
+        .process-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 900;
+            margin-bottom: 32px;
+            letter-spacing: -0.03em;
+        }
+
+        .process-content p {
+            font-size: clamp(17px, 1.8vw, 20px);
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Tools */
+        .tools {
+            padding: 200px 60px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 48px;
+            max-width: 1400px;
+            margin: 80px auto 0;
+        }
+
+        .tool {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+
+        .tool:hover {
+            color: var(--electric-blue);
+            transform: scale(1.15);
+        }
+
+        /* HV GENERATOR SECTION */
+        .hv-generator {
+            padding: 200px 60px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 102, 255, 0.03) 50%, transparent 100%);
+        }
+
+        .hv-generator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 102, 255, 0.03) 2px, rgba(0, 102, 255, 0.03) 4px);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .hv-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            max-width: 1800px;
+            margin: 0 auto;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HV 3D Ring */
+        .hv-ring-container {
+            perspective: 1500px;
+            width: 100%;
+            height: 600px;
+            position: relative;
+            order: 1;
+        }
+
+        .hv-ring {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            left: 50%;
+            top: 50%;
+            transform-style: preserve-3d;
+            animation: hv-ring-rotate 25s linear infinite;
+        }
+
+        @keyframes hv-ring-rotate {
+            from { transform: translate(-50%, -50%) rotateY(0deg) rotateX(-10deg); }
+            to { transform: translate(-50%, -50%) rotateY(-360deg) rotateX(-10deg); }
+        }
+
+        .hv-ring-item {
+            position: absolute;
+            width: 240px;
+            height: 320px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--card-bg);
+            backface-visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .hv-ring-item:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .hv-ring-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Position HV items in circle - 6 items */
+        .hv-ring-item:nth-child(1) { transform: rotateY(0deg) translateZ(350px); }
+        .hv-ring-item:nth-child(2) { transform: rotateY(60deg) translateZ(350px); }
+        .hv-ring-item:nth-child(3) { transform: rotateY(120deg) translateZ(350px); }
+        .hv-ring-item:nth-child(4) { transform: rotateY(180deg) translateZ(350px); }
+        .hv-ring-item:nth-child(5) { transform: rotateY(240deg) translateZ(350px); }
+        .hv-ring-item:nth-child(6) { transform: rotateY(300deg) translateZ(350px); }
+
+        /* HV Content */
+        .hv-content {
+            position: relative;
+            z-index: 10;
+            order: 2;
+        }
+
+        .hv-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 32px;
+        }
+
+        .hv-badge i {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hv-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+        }
+
+        .hv-content h2 span {
+            background: linear-gradient(135deg, var(--cyan), var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hv-content > p {
+            font-size: clamp(17px, 1.8vw, 20px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .hv-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .hv-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .hv-feature:hover {
+            border-color: var(--cyan);
+            background: rgba(0, 212, 255, 0.05);
+            transform: translateX(8px);
+        }
+
+        .hv-feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(0, 212, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .hv-feature-text h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: white;
+        }
+
+        .hv-feature-text p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .hv-cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hv-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, var(--cyan), var(--electric-blue));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hv-cta-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4);
+            gap: 16px;
+        }
+
+        .hv-cta-primary::after {
+            content: '→';
+            font-size: 20px;
+        }
+
+        .hv-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 40px;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .hv-cta-secondary:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 300px 60px;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(0, 102, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .final-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(48px, 10vw, 140px);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            margin-bottom: 80px;
+        }
+
+        .final-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 24px;
+            padding: 32px 72px;
+            font-size: clamp(16px, 1.8vw, 20px);
+            font-weight: 700;
+            background: white;
+            color: var(--dark-bg);
+            text-decoration: none;
+            border-radius: 0;
+            transition: all 0.5s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .final-button:hover {
+            background: var(--electric-blue);
+            color: white;
+            transform: scale(1.08);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.4);
+        }
+
+        .final-button::after {
+            content: '→';
+            font-size: 28px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 100px 60px 60px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 100px;
+            max-width: 1800px;
+            margin: 0 auto 80px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .footer-brand img {
+            height: 48px;
+            width: fit-content;
+            object-fit: contain;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: clamp(15px, 1.5vw, 17px);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-contact a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: clamp(14px, 1.4vw, 16px);
+        }
+
+        .footer-contact a:hover {
+            color: var(--electric-blue);
+        }
+
+        .footer-links h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--electric-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 28px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: clamp(14px, 1.4vw, 16px);
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding-top: 48px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: clamp(13px, 1.3vw, 15px);
+            color: var(--text-secondary);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(80px);
+            transition: all 1s var(--transition-premium);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1400px) {
+            .authority-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .work-container {
+                grid-template-columns: 1fr;
+                gap: 80px;
+            }
+
+            .ring-container {
+                order: 1;
+            }
+
+            .work-content {
+                order: 2;
+                text-align: center;
+            }
+
+            .work-cta {
+                margin: 0 auto;
+            }
+
+            .ring {
+                width: 500px;
+                height: 500px;
+            }
+
+            .ring-item {
+                width: 240px;
+                height: 160px;
+            }
+
+            .ring-item:nth-child(n) {
+                transform: rotateY(calc((var(--i, 0)) * 45deg)) translateZ(350px);
+            }
+
+            .hv-container {
+                grid-template-columns: 1fr;
+                gap: 80px;
+            }
+
+            .hv-ring-container {
+                order: 1;
+            }
+
+            .hv-content {
+                order: 2;
+                text-align: center;
+            }
+
+            .hv-features {
+                max-width: 600px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hv-cta-group {
+                justify-content: center;
+            }
+
+            .hv-ring {
+                width: 400px;
+                height: 400px;
+            }
+
+            .hv-ring-item {
+                width: 200px;
+                height: 280px;
+            }
+
+            .hv-ring-item:nth-child(1) { transform: rotateY(0deg) translateZ(280px); }
+            .hv-ring-item:nth-child(2) { transform: rotateY(60deg) translateZ(280px); }
+            .hv-ring-item:nth-child(3) { transform: rotateY(120deg) translateZ(280px); }
+            .hv-ring-item:nth-child(4) { transform: rotateY(180deg) translateZ(280px); }
+            .hv-ring-item:nth-child(5) { transform: rotateY(240deg) translateZ(280px); }
+            .hv-ring-item:nth-child(6) { transform: rotateY(300deg) translateZ(280px); }
+
+            .process-item {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .process-num {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            nav {
+                padding: 32px 48px;
+            }
+
+            .hero {
+                padding: 100px 48px 80px;
+            }
+
+            .hero-bottom {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .authority, .capabilities, .work, 
+            .clients, .process, .tools, .hv-generator, .final-cta, footer {
+                padding-left: 48px;
+                padding-right: 48px;
+            }
+
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 24px;
+            }
+
+            nav.scrolled {
+                padding: 20px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero, .authority, .capabilities, .work, 
+            .clients, .process, .tools, .hv-generator, .final-cta, footer {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .hero {
+                padding-top: 100px;
+                padding-bottom: 60px;
+                min-height: 80vh;
+            }
+
+            .hero-title {
+                margin-bottom: 40px;
+            }
+
+            .hero-bottom {
+                margin-top: 60px;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
+
+            .authority {
+                padding: 120px 24px;
+            }
+
+            .capabilities {
+                padding: 100px 24px;
+            }
+
+            .capability-card {
+                padding: 40px 32px;
+            }
+
+            .work {
+                padding: 100px 24px;
+            }
+
+            .work-container {
+                gap: 60px;
+            }
+
+            .ring-container {
+                height: 400px;
+            }
+
+            .ring {
+                width: 280px;
+                height: 280px;
+            }
+
+            .ring-item {
+                width: 160px;
+                height: 100px;
+            }
+
+            .ring-item:nth-child(1) { transform: rotateY(0deg) translateZ(200px); }
+            .ring-item:nth-child(2) { transform: rotateY(45deg) translateZ(200px); }
+            .ring-item:nth-child(3) { transform: rotateY(90deg) translateZ(200px); }
+            .ring-item:nth-child(4) { transform: rotateY(135deg) translateZ(200px); }
+            .ring-item:nth-child(5) { transform: rotateY(180deg) translateZ(200px); }
+            .ring-item:nth-child(6) { transform: rotateY(225deg) translateZ(200px); }
+            .ring-item:nth-child(7) { transform: rotateY(270deg) translateZ(200px); }
+            .ring-item:nth-child(8) { transform: rotateY(315deg) translateZ(200px); }
+
+            .hv-generator {
+                padding: 100px 24px;
+            }
+
+            .hv-container {
+                gap: 60px;
+            }
+
+            .hv-ring-container {
+                height: 350px;
+            }
+
+            .hv-ring {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hv-ring-item {
+                width: 140px;
+                height: 200px;
+            }
+
+            .hv-ring-item:nth-child(1) { transform: rotateY(0deg) translateZ(200px); }
+            .hv-ring-item:nth-child(2) { transform: rotateY(60deg) translateZ(200px); }
+            .hv-ring-item:nth-child(3) { transform: rotateY(120deg) translateZ(200px); }
+            .hv-ring-item:nth-child(4) { transform: rotateY(180deg) translateZ(200px); }
+            .hv-ring-item:nth-child(5) { transform: rotateY(240deg) translateZ(200px); }
+            .hv-ring-item:nth-child(6) { transform: rotateY(300deg) translateZ(200px); }
+
+            .hv-features {
+                grid-template-columns: 1fr;
+            }
+
+            .hv-cta-group {
+                flex-direction: column;
+            }
+
+            .hv-cta-primary, .hv-cta-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .clients {
+                padding: 100px 24px;
+            }
+
+            .clients-marquee-wrapper {
+                gap: 32px;
+            }
+
+            .clients-track {
+                gap: 60px;
+            }
+
+            .process {
+                padding: 100px 24px;
+            }
+
+            .process-item {
+                padding: 60px 0;
+            }
+
+            .tools {
+                padding: 100px 24px;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+
+            .final-cta {
+                padding: 150px 24px;
+            }
+
+            .final-button {
+                padding: 24px 48px;
+            }
+
+            footer {
+                padding: 80px 24px 40px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .cursor {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ring {
+                width: 240px;
+                height: 240px;
+            }
+
+            .ring-item {
+                width: 140px;
+                height: 90px;
+            }
+
+            .ring-item:nth-child(1) { transform: rotateY(0deg) translateZ(170px); }
+            .ring-item:nth-child(2) { transform: rotateY(45deg) translateZ(170px); }
+            .ring-item:nth-child(3) { transform: rotateY(90deg) translateZ(170px); }
+            .ring-item:nth-child(4) { transform: rotateY(135deg) translateZ(170px); }
+            .ring-item:nth-child(5) { transform: rotateY(180deg) translateZ(170px); }
+            .ring-item:nth-child(6) { transform: rotateY(225deg) translateZ(170px); }
+            .ring-item:nth-child(7) { transform: rotateY(270deg) translateZ(170px); }
+            .ring-item:nth-child(8) { transform: rotateY(315deg) translateZ(170px); }
+
+            .hv-ring {
+                width: 240px;
+                height: 240px;
+            }
+
+            .hv-ring-item {
+                width: 120px;
+                height: 180px;
+            }
+
+            .hv-ring-item:nth-child(1) { transform: rotateY(0deg) translateZ(170px); }
+            .hv-ring-item:nth-child(2) { transform: rotateY(60deg) translateZ(170px); }
+            .hv-ring-item:nth-child(3) { transform: rotateY(120deg) translateZ(170px); }
+            .hv-ring-item:nth-child(4) { transform: rotateY(180deg) translateZ(170px); }
+            .hv-ring-item:nth-child(5) { transform: rotateY(240deg) translateZ(170px); }
+            .hv-ring-item:nth-child(6) { transform: rotateY(300deg) translateZ(170px); }
+
+            .clients-track {
+                gap: 40px;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .final-button {
+                padding: 20px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <img src="images/zowl-logo.png" alt="ZOWL Logo">
+        </div>
+        <div class="nav-links">
+            <a href="#work" data-en="Work" data-es="Trabajo">Trabajo</a>
+            <a href="#capabilities" data-en="Capabilities" data-es="Capacidades">Capacidades</a>
+            <a href="#hv-generator" data-en="HV Generator" data-es="HV Generator">HV Generator</a>
+            <a href="#process" data-en="Process" data-es="Proceso">Proceso</a>
+            <a href="#contact" data-en="Contact" data-es="Contacto">Contacto</a>
+            <button class="lang-switch" onclick="toggleLanguage()">EN</button>
+        </div>
+        <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#work" data-en="Work" data-es="Trabajo" onclick="closeMobileMenu()">Trabajo</a>
+        <a href="#capabilities" data-en="Capabilities" data-es="Capacidades" onclick="closeMobileMenu()">Capacidades</a>
+        <a href="#hv-generator" data-en="HV Generator" data-es="HV Generator" onclick="closeMobileMenu()">HV Generator</a>
+        <a href="#process" data-en="Process" data-es="Proceso" onclick="closeMobileMenu()">Proceso</a>
+        <a href="#contact" data-en="Contact" data-es="Contacto" onclick="closeMobileMenu()">Contacto</a>
+        <button class="lang-switch" onclick="toggleLanguage()">EN</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-orb"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <div class="line"><span data-en="Strategic" data-es="Estratégico">Estratégico</span></div>
+                <div class="line"><span data-en="Digital" data-es="Digital">Digital</span></div>
+                <div class="line"><span class="highlight" data-en="Execution" data-es="Ejecución">Ejecución</span></div>
+            </h1>
+            
+            <div class="hero-bottom">
+                <div class="hero-col">
+                    <div class="hero-label" data-en="WHO WE ARE" data-es="QUIÉNES SOMOS">QUIÉNES SOMOS</div>
+                    <p class="hero-text" data-en="A strategic tech creative agency building world-class digital experiences for ambitious brands ready to scale." data-es="Una agencia creativa tech estratégica construyendo experiencias digitales de clase mundial para marcas ambiciosas listas para escalar.">
+                        Una agencia creativa tech estratégica construyendo experiencias digitales de clase mundial para marcas ambiciosas listas para escalar.
+                    </p>
+                </div>
+                <div class="hero-col">
+                    <div class="hero-label" data-en="WHAT WE DO" data-es="QUÉ HACEMOS">QUÉ HACEMOS</div>
+                    <p class="hero-text" data-en="Brand strategy, digital design, development, and growth optimization that drives measurable results and transforms businesses." data-es="Estrategia de marca, diseño digital, desarrollo y optimización de crecimiento que genera resultados medibles y transforma negocios.">
+                        Estrategia de marca, diseño digital, desarrollo y optimización de crecimiento que genera resultados medibles y transforma negocios.
+                    </p>
+                </div>
+                <div class="hero-col">
+                    <a href="#contact" class="hero-cta" data-en="Start a Project" data-es="Iniciar Proyecto">Iniciar Proyecto</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span data-en="Scroll to explore" data-es="Scroll para explorar">Scroll para explorar</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Authority Statement -->
+    <section class="authority reveal">
+        <div class="authority-content">
+            <h2 class="authority-title" data-en="Built for brands ready to scale with precision." data-es="Creado para marcas listas para escalar con precisión.">
+                Creado para marcas listas para escalar con precisión.
+            </h2>
+            <div class="authority-grid">
+                <p class="authority-text" data-en="We combine strategic clarity, creative direction and digital execution to deliver measurable growth for companies operating at the intersection of design and technology." data-es="Combinamos claridad estratégica, dirección creativa y ejecución digital para entregar crecimiento medible para empresas que operan en la intersección del diseño y la tecnología.">
+                    Combinamos claridad estratégica, dirección creativa y ejecución digital para entregar crecimiento medible para empresas que operan en la intersección del diseño y la tecnología.
+                </p>
+                <div class="authority-number">01</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="capabilities" id="capabilities">
+        <div class="section-intro reveal">
+            <div class="section-number">02 — CAPABILITIES</div>
+            <h2 class="section-title" data-en="What We Do Best" data-es="Lo Que Hacemos Mejor">Lo Que Hacemos Mejor</h2>
+        </div>
+
+        <div class="capabilities-grid">
+            <div class="capability-card reveal">
+                <div class="capability-num">01</div>
+                <h3 class="capability-title" data-en="Brand Strategy" data-es="Estrategia de Marca">Estrategia de Marca</h3>
+                <p class="capability-desc" data-en="Positioning, messaging, and visual systems that resonate with your audience and stand out in the market." data-es="Posicionamiento, mensajería y sistemas visuales que resuenan con tu audiencia y destacan en el mercado.">
+                    Posicionamiento, mensajería y sistemas visuales que resuenan con tu audiencia y destacan en el mercado.
+                </p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="capability-num">02</div>
+                <h3 class="capability-title" data-en="Digital Design" data-es="Diseño Digital">Diseño Digital</h3>
+                <p class="capability-desc" data-en="Interface design that balances aesthetics with usability. Every pixel serves a purpose, every interaction feels intentional." data-es="Diseño de interfaces que equilibra estética con usabilidad. Cada píxel sirve un propósito, cada interacción se siente intencional.">
+                    Diseño de interfaces que equilibra estética con usabilidad. Cada píxel sirve un propósito, cada interacción se siente intencional.
+                </p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="capability-num">03</div>
+                <h3 class="capability-title" data-en="Development" data-es="Desarrollo">Desarrollo</h3>
+                <p class="capability-desc" data-en="Modern web technologies deployed with precision. Fast, secure, and scalable solutions built to perform at every level." data-es="Tecnologías web modernas desplegadas con precisión. Soluciones rápidas, seguras y escalables construidas para rendir en todo nivel.">
+                    Tecnologías web modernas desplegadas con precisión. Soluciones rápidas, seguras y escalables construidas para rendir en todo nivel.
+                </p>
+            </div>
+
+            <div class="capability-card reveal">
+                <div class="capability-num">04</div>
+                <h3 class="capability-title" data-en="Growth & SEO" data-es="Crecimiento & SEO">Crecimiento & SEO</h3>
+                <p class="capability-desc" data-en="Data-driven strategies that increase visibility, drive traffic, and convert visitors into customers with measurable ROI." data-es="Estrategias basadas en datos que aumentan visibilidad, generan tráfico y convierten visitantes en clientes con ROI medible.">
+                    Estrategias basadas en datos que aumentan visibilidad, generan tráfico y convierten visitantes en clientes con ROI medible.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Ring - Projects -->
+    <section class="work reveal" id="work">
+        <div class="work-container">
+            <div class="ring-container">
+                <div class="ring">
+                    <div class="ring-item" style="--i: 0">
+                        <img src="images/homelife.png" alt="HomeLife Project">
+                    </div>
+                    <div class="ring-item" style="--i: 1">
+                        <img src="images/arum.png" alt="Arum Project">
+                    </div>
+                    <div class="ring-item" style="--i: 2">
+                        <img src="images/cg.png" alt="CG Project">
+                    </div>
+                    <div class="ring-item" style="--i: 3">
+                        <img src="images/metrika.png" alt="Metrika Project">
+                    </div>
+                    <div class="ring-item" style="--i: 4">
+                        <img src="images/valorvivo.png" alt="ValorVivo Project">
+                    </div>
+                    <div class="ring-item" style="--i: 5">
+                        <img src="images/axon.png" alt="Axon Project">
+                    </div>
+                    <div class="ring-item" style="--i: 6">
+                        <img src="images/homelife.png" alt="HomeLife Project">
+                    </div>
+                    <div class="ring-item" style="--i: 7">
+                        <img src="images/arum.png" alt="Arum Project">
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-content">
+                <div class="section-number">03 — RECENT PROJECTS</div>
+                <h2 data-en="Building Digital Experiences That Transform Businesses" data-es="Construyendo Experiencias Digitales Que Transforman Negocios">
+                    Construyendo Experiencias Digitales Que Transforman Negocios
+                </h2>
+                <p data-en="Each project is a unique journey of discovery, design, and execution. We craft digital experiences that not only look stunning but deliver measurable business results." data-es="Cada proyecto es un viaje único de descubrimiento, diseño y ejecución. Creamos experiencias digitales que no solo se ven impresionantes sino que entregan resultados de negocio medibles.">
+                    Cada proyecto es un viaje único de descubrimiento, diseño y ejecución. Creamos experiencias digitales que no solo se ven impresionantes sino que entregan resultados de negocio medibles.
+                </p>
+                <p data-en="Join the brands that trust ZOWL to elevate their digital presence and drive growth through strategic design and development." data-es="Únete a las marcas que confían en ZOWL para elevar su presencia digital e impulsar el crecimiento a través del diseño y desarrollo estratégico.">
+                    Únete a las marcas que confían en ZOWL para elevar su presencia digital e impulsar el crecimiento a través del diseño y desarrollo estratégico.
+                </p>
+                <a href="#contact" class="work-cta" data-en="Start Your Project" data-es="Inicia Tu Proyecto">Inicia Tu Proyecto</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUSTED BY - BRUTAL -->
+    <section class="clients">
+        <div class="clients-header reveal">
+            <h2 data-en="Trusted By" data-es="Confían En Nosotros">Confían En Nosotros</h2>
+            <p class="clients-subtitle" data-en="World-class brands choose ZOWL" data-es="Marcas de clase mundial eligen ZOWL">
+                Marcas de clase mundial eligen ZOWL
+            </p>
+        </div>
+
+        <div class="clients-marquee-wrapper">
+            <div class="clients-track left">
+                <div class="client">HomeLife</div>
+                <div class="client">Eggcomercio</div>
+                <div class="client">TechCorp</div>
+                <div class="client">InnovateLab</div>
+                <div class="client">DigitalFirst</div>
+                <div class="client">BrandStudio</div>
+                <div class="client">HomeLife</div>
+                <div class="client">Eggcomercio</div>
+                <div class="client">TechCorp</div>
+                <div class="client">InnovateLab</div>
+                <div class="client">DigitalFirst</div>
+                <div class="client">BrandStudio</div>
+            </div>
+
+            <div class="clients-track right">
+                <div class="client">ScaleUp</div>
+                <div class="client">Momentum</div>
+                <div class="client">Nexus</div>
+                <div class="client">Velocity</div>
+                <div class="client">Catalyst</div>
+                <div class="client">Paradigm</div>
+                <div class="client">ScaleUp</div>
+                <div class="client">Momentum</div>
+                <div class="client">Nexus</div>
+                <div class="client">Velocity</div>
+                <div class="client">Catalyst</div>
+                <div class="client">Paradigm</div>
+            </div>
+
+            <div class="clients-track left">
+                <div class="client">Apex</div>
+                <div class="client">Zenith</div>
+                <div class="client">Horizon</div>
+                <div class="client">Quantum</div>
+                <div class="client">Fusion</div>
+                <div class="client">Elevate</div>
+                <div class="client">Apex</div>
+                <div class="client">Zenith</div>
+                <div class="client">Horizon</div>
+                <div class="client">Quantum</div>
+                <div class="client">Fusion</div>
+                <div class="client">Elevate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HV GENERATOR SECTION -->
+    <section class="hv-generator reveal" id="hv-generator">
+        <div class="hv-container">
+            <div class="hv-ring-container">
+                <div class="hv-ring">
+                    <div class="hv-ring-item">
+                        <img src="images/template1.png" alt="CV Template 1">
+                    </div>
+                    <div class="hv-ring-item">
+                        <img src="images/template2.png" alt="CV Template 2">
+                    </div>
+                    <div class="hv-ring-item">
+                        <img src="images/template3.png" alt="CV Template 3">
+                    </div>
+                    <div class="hv-ring-item">
+                        <img src="images/template4.png" alt="CV Template 4">
+                    </div>
+                    <div class="hv-ring-item">
+                        <img src="images/template5.png" alt="CV Template 5">
+                    </div>
+                    <div class="hv-ring-item">
+                        <img src="images/template6.png" alt="CV Template 6">
+                    </div>
+                </div>
+            </div>
+
+            <div class="hv-content">
+                <div class="hv-badge">
+                    <i class="fas fa-sparkles"></i>
+                    <span data-en="NEW RELEASE" data-es="NUEVO LANZAMIENTO">NUEVO LANZAMIENTO</span>
+                </div>
+                
+                <h2 data-en="Zowl <span>HV Generator</span>" data-es="Zowl <span>HV Generator</span>">
+                    Zowl <span>HV Generator</span>
+                </h2>
+                
+                <p data-en="The first AI-powered resume builder with 3D visualization. Create a curriculum that literally stands out from the screen. Compatible with WebXR for immersive interviews." data-es="El primer generador de hojas de vida impulsado por IA con visualización en vivo. Crea un currículum que literalmente destaca de la pantalla. Compatible con WebXR para entrevistas inmersivas.">
+                    El primer generador de hojas de vida impulsado por IA con visualización en vivo. Crea un currículum que literalmente destaca de la pantalla. Compatible con WebXR para entrevistas inmersivas.
+                </p>
+
+                <div class="hv-features">
+                    <div class="hv-feature">
+                        <div class="hv-feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="hv-feature-text">
+                            <h4 data-en="AI Optimization" data-es="Optimización IA">Optimización IA</h4>
+                            <p data-en="ATS-compatible algorithms" data-es="Algoritmos compatibles ATS">Algoritmos compatibles ATS</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hv-feature">
+                        <div class="hv-feature-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="hv-feature-text">
+                            <h4 data-en="3D Visualization" data-es="Visualización 3D">Visualización 3D</h4>
+                            <p data-en="Interactive CV experience" data-es="Experiencia CV interactiva">Experiencia CV interactiva</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hv-feature">
+                        <div class="hv-feature-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="hv-feature-text">
+                            <h4 data-en="Multilingual" data-es="Multilingüe">Multilingüe</h4>
+                            <p data-en="ES/EN/PT automatic" data-es="ES/EN/PT automático">ES/EN/PT automático</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hv-feature">
+                        <div class="hv-feature-icon">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                        <div class="hv-feature-text">
+                            <h4 data-en="WebXR Ready" data-es="WebXR Listo">WebXR Listo</h4>
+                            <p data-en="VR interviews support" data-es="Soporte entrevistas VR">Soporte entrevistas VR</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hv-cta-group">
+                    <a href="proyecto/index.html" class="hv-cta-primary" data-en="Try Beta Version" data-es="Probar Versión Beta">
+                        Probar Versión Beta
+                    </a>
+                    <a href="#contact" class="hv-cta-secondary" data-en="Request Demo" data-es="Solicitar Demo">
+                        Solicitar Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+        <div class="section-intro reveal">
+            <div class="section-number">05 — PROCESS</div>
+            <h2 class="section-title" data-en="How We Work" data-es="Cómo Trabajamos">Cómo Trabajamos</h2>
+        </div>
+
+        <div class="process-list">
+            <div class="process-item">
+                <div class="process-num">01</div>
+                <div class="process-content">
+                    <h3 data-en="Discovery & Strategy" data-es="Descubrimiento & Estrategia">Descubrimiento & Estrategia</h3>
+                    <p data-en="We start by understanding your business, audience, and competitive landscape. Deep research informs strategic positioning that sets the foundation for everything that follows." data-es="Comenzamos entendiendo tu negocio, audiencia y panorama competitivo. Investigación profunda informa el posicionamiento estratégico que establece la base para todo lo que sigue.">
+                        Comenzamos entendiendo tu negocio, audiencia y panorama competitivo. Investigación profunda informa el posicionamiento estratégico que establece la base para todo lo que sigue.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-item">
+                <div class="process-num">02</div>
+                <div class="process-content">
+                    <h3 data-en="Design & Validation" data-es="Diseño & Validación">Diseño & Validación</h3>
+                    <p data-en="Concepts are refined through iterative design, user testing, and stakeholder feedback. We validate assumptions early to ensure the final product resonates with real users." data-es="Los conceptos se refinan mediante diseño iterativo, pruebas de usuario y retroalimentación de stakeholders. Validamos supuestos temprano para asegurar que el producto final resuene con usuarios reales.">
+                        Los conceptos se refinan mediante diseño iterativo, pruebas de usuario y retroalimentación de stakeholders. Validamos supuestos temprano para asegurar que el producto final resuene con usuarios reales.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-item">
+                <div class="process-num">03</div>
+                <div class="process-content">
+                    <h3 data-en="Build & Deploy" data-es="Construcción & Despliegue">Construcción & Despliegue</h3>
+                    <p data-en="Clean code, modern infrastructure, and continuous optimization. We build with performance, security, and scalability in mind, then measure and improve post-launch." data-es="Código limpio, infraestructura moderna y optimización continua. Construimos pensando en rendimiento, seguridad y escalabilidad, luego medimos y mejoramos después del lanzamiento.">
+                        Código limpio, infraestructura moderna y optimización continua. Construimos pensando en rendimiento, seguridad y escalabilidad, luego medimos y mejoramos después del lanzamiento.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="tools">
+        <div class="section-intro reveal">
+            <div class="section-number">06 — TECHNOLOGY</div>
+            <h2 class="section-title" data-en="Tools & Platforms" data-es="Herramientas & Plataformas">Herramientas & Plataformas</h2>
+        </div>
+
+        <div class="tools-grid reveal">
+            <div class="tool">Figma</div>
+            <div class="tool">React</div>
+            <div class="tool">Next.js</div>
+            <div class="tool">Webflow</div>
+            <div class="tool">Shopify</div>
+            <div class="tool">Vercel</div>
+            <div class="tool">Netlify</div>
+            <div class="tool">Framer</div>
+            <div class="tool">Angular</div>
+            <div class="tool">Vue.js</div>
+            <div class="tool">Svelte</div>
+            <div class="tool">Tailwind CSS</div>
+            <div class="tool">Bootstrap</div>
+            <div class="tool">WordPress</div>
+            <div class="tool">Contentful</div>
+            <div class="tool">Firebase</div>
+            <div class="tool">Netlify</div>
+            <div class="tool">GitHub</div>
+            <div class="tool">AWS Amplify</div>
+            <div class="tool">Heroku</div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contact">
+        <h2 class="final-title" data-en="Ready to<br>Elevate Your<br>Digital Presence?" data-es="¿Listo Para<br>Elevar Tu<br>Presencia Digital?">
+            ¿Listo Para<br>Elevar Tu<br>Presencia Digital?
+        </h2>
+        <a href="mailto:contacto@zowlwebdesign.com" class="final-button" data-en="Let's Talk" data-es="Hablemos">Hablemos</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/zowl-logo.png" alt="ZOWL Logo">
+                <p data-en="Strategic tech creative agency based in Colombia, delivering world-class digital experiences." data-es="Agencia creativa tech estratégica basada en Colombia, entregando experiencias digitales de clase mundial.">
+                    Agencia creativa tech estratégica basada en Colombia, entregando experiencias digitales de clase mundial.
+                </p>
+                <div class="footer-contact">
+                    <a href="tel:+573112332539">+57 311 233 2539</a>
+                    <a href="mailto:contacto@zowlwebdesign.com">contacto@zowlwebdesign.com</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4 data-en="SERVICES" data-es="SERVICIOS">SERVICIOS</h4>
+                <ul>
+                    <li><a href="#" data-en="Brand Strategy" data-es="Estrategia de Marca">Estrategia de Marca</a></li>
+                    <li><a href="#" data-en="Digital Design" data-es="Diseño Digital">Diseño Digital</a></li>
+                    <li><a href="#" data-en="Development" data-es="Desarrollo">Desarrollo</a></li>
+                    <li><a href="#" data-en="SEO & Growth" data-es="SEO & Crecimiento">SEO & Crecimiento</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-en="COMPANY" data-es="EMPRESA">EMPRESA</h4>
+                <ul>
+                    <li><a href="#" data-en="About" data-es="Acerca">Acerca</a></li>
+                    <li><a href="#work" data-en="Work" data-es="Trabajo">Trabajo</a></li>
+                    <li><a href="#process" data-en="Process" data-es="Proceso">Proceso</a></li>
+                    <li><a href="#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-en="CONNECT" data-es="CONECTAR">CONECTAR</h4>
+                <ul>
+                    <li><a href="#" target="_blank">LinkedIn</a></li>
+                    <li><a href="#" target="_blank">Instagram</a></li>
+                    <li><a href="#" target="_blank">Behance</a></li>
+                    <li><a href="#" target="_blank">Dribbble</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-en="© 2026 ZOWL. All rights reserved." data-es="© 2026 ZOWL. Todos los derechos reservados.">
+                © 2026 ZOWL. Todos los derechos reservados.
+            </p>
+            <p data-en="Design by Carlos Andrés Ovalle Marin" data-es="Design by Carlos Andrés Ovalle Marin">
+                Design by Carlos Andrés Ovalle Marin
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        if (cursor && window.innerWidth > 768) {
+            let mouseX = 0, mouseY = 0;
+            let cursorX = 0, cursorY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animateCursor() {
+                cursorX += (mouseX - cursorX) * 0.15;
+                cursorY += (mouseY - cursorY) * 0.15;
+                cursor.style.left = cursorX + 'px';
+                cursor.style.top = cursorY + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            // Cursor hover effect
+            const hoverElements = document.querySelectorAll('a, button, .capability-card, .client, .tool, .ring-item, .hv-ring-item, .hv-feature');
+            hoverElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+            });
+        }
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Language Toggle
+        let currentLang = 'es';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            const buttons = document.querySelectorAll('.lang-switch');
+            buttons.forEach(button => {
+                button.textContent = currentLang === 'es' ? 'EN' : 'ES';
+            });
+
+            document.querySelectorAll('[data-en][data-es]').forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            mobileMenu.classList.toggle('active');
+            toggle.classList.toggle('active');
+            
+            if (mobileMenu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            mobileMenu.classList.remove('active');
+            toggle.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Scroll Reveal
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .process-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    closeMobileMenu();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize animations on page load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.75) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
